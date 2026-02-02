@@ -1,0 +1,39 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    cluster: 'pedidos-veloz'
+    environment: 'development'
+
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: 'api-gateway'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['api-gateway:3000']
+        labels:
+          service: 'api-gateway'
+
+  - job_name: 'pedidos'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['pedidos:3001']
+        labels:
+          service: 'pedidos'
+
+  - job_name: 'pagamentos'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['pagamentos:3002']
+        labels:
+          service: 'pagamentos'
+
+  - job_name: 'estoque'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['estoque:3003']
+        labels:
+          service: 'estoque'
